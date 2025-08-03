@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNT: Donde Nace Todo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@300;500&display=swap');
+
+    :root {
+      --bg-dark: #0e0f14;
+      --bg-light: #f5f7fa;
+      --primary: #1abc9c;
+      --accent: #16a085;
+      --text-light: #ecf0f1;
+      --card-bg: #14161e;
+      --radius: 12px;
+      --transition: 0.5s ease;
+      --scroll-bg: rgba(255,255,255,0.1);
+      --scroll-thumb: var(--primary);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      font-family: 'Roboto', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Custom scrollbar */
+    body::-webkit-scrollbar { width:8px; background: var(--scroll-bg); }
+    body::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius:4px; }
+
+    .container { display:grid; grid-template-columns:250px 1fr; min-height:100vh; }
+    nav.sidebar {
+      background: var(--card-bg);
+      padding:2rem 1rem;
+      position:sticky; top:0; height:100vh;
+      display:flex; flex-direction:column; gap:1rem;
+      border-right:2px solid rgba(0,188,212,0.2);
+    }
+    nav.sidebar a {
+      font-family:'Orbitron'; color:var(--text-light);
+      text-decoration:none; padding:.75rem 1rem; border-radius:var(--radius);
+      transition:background var(--transition), transform var(--transition);
+    }
+    nav.sidebar a:hover {
+      background: var(--primary); color: var(--bg-dark);
+      transform: translateX(6px);
+    }
+
+    main { padding:2rem; overflow-x:hidden; position:relative; }
+    header.page-title {
+      text-align:center; margin-bottom:2rem; position:relative;
+    }
+    header.page-title svg.logo {
+      width:80px; height:80px; margin-bottom:.5rem;
+      animation:spin 10s linear infinite;
+    }
+    @keyframes spin { to{ transform:rotate(360deg); } }
+    header.page-title h1 {
+      font-family:'Orbitron'; font-size:2.8rem;
+      color:var(--primary); animation:glow 2s infinite alternate;
+    }
+    @keyframes glow { to{ text-shadow:0 0 20px var(--accent); } }
+
+    section.card {
+      background: var(--card-bg); border-radius:var(--radius);
+      padding:1.75rem; margin-bottom:2rem;
+      opacity:0; transform:translateY(20px);
+      transition:opacity var(--transition), transform var(--transition);
+    }
+    section.card.visible {
+      opacity:1; transform:translateY(0);
+    }
+    section.card h2 {
+      font-family:'Orbitron'; font-size:1.9rem;
+      color:var(--accent); margin-bottom:.75rem;
+    }
+    section.card p, section.card ul {
+      margin-bottom:1rem; line-height:1.6; font-size:1rem;
+    }
+    section.card ul li {
+      margin-left:1.2rem; list-style:disc;
+    }
+
+    .formula {
+      text-align:center; font-family:'Orbitron'; font-size:1.6rem;
+      padding:1rem; background: var(--card-bg); border-radius:var(--radius);
+      margin-bottom:2rem; opacity:0; transform:translateX(-50px);
+      transition:opacity var(--transition), transform var(--transition);
+    }
+    .formula.visible {
+      opacity:1; transform:translateX(0);
+    }
+
+    /* Próximamente */
+    @keyframes pulse {
+      0%,100%{ transform:scale(1); }
+      50%{ transform:scale(1.05); }
+    }
+    #soon {
+      background: var(--card-bg); border-radius:var(--radius);
+      padding:1.5rem; margin:2rem 0; text-align:center;
+      animation:pulse 2s infinite;
+      font-family:'Orbitron'; font-size:1.8rem; color:var(--primary);
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position:fixed; bottom:0; left:0; width:100%; height:6px;
+      background:var(--scroll-bg);
+    }
+    .scroll-indicator .progress {
+      height:100%; background:var(--primary); width:0;
+      transition:width .2s ease;
+    }
+
+    footer {
+      text-align:center; padding:1rem; background:var(--card-bg);
+      border-top:2px solid var(--accent); font-size:.9rem; margin-top:2rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="sidebar">
+    <a href="#vision">Visión</a>
+    <a href="#dante">Dante IA</a>
+    <a href="#nexar">Nexar</a>
+    <a href="#velt">Veltor</a>
+    <a href="#core">CoreSpace</a>
+    <a href="#nubi">Nubionet</a>
+    <a href="#fundamentos">Fundamentos</a>
+    <a href="#formula">Fórmula</a>
+    <a href="#roadmap">Hoja de Ruta</a>
+    <a href="#dev">Desarrolladores</a>
+    <a href="#community">Comunidad</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <main>
+    <header class="page-title">
+      <svg class="logo" viewBox="0 0 100 100" aria-label="Logo DNT">
+        <circle cx="50" cy="50" r="45" stroke="var(--primary)" stroke-width="4" fill="none"/>
+        <circle cx="50" cy="50" r="30" stroke="var(--accent)" stroke-width="4" fill="none" stroke-dasharray="12 8"/>
+        <circle cx="50" cy="50" r="15" stroke="var(--primary)" stroke-width="4" fill="none"/>
+      </svg>
+      <h1>DNT: Donde Nace Todo</h1>
+    </header>
+
+    <section id="vision" class="card">
+      <h2>Visión Global</h2>
+      <p>DNT integra IA, blockchain, movilidad autónoma y nube descentralizada en un solo ecosistema sinérgico, empoderando al usuario con autonomía y eficiencia.</p>
+      <ul>
+        <li>Eliminación de silos de datos.</li>
+        <li>Seguridad de extremo a extremo.</li>
+        <li>Gobernanza participativa.</li>
+      </ul>
+    </section>
+
+    <section id="dante" class="card">
+      <h2>Dante – Inteligencia Artificial</h2>
+      <p>Dante utiliza redes neuronales modulares, aprendizaje reforzado y visión artificial para una IA predictiva y emocional.</p>
+      <ul>
+        <li>Procesamiento de lenguaje natural avanzado.</li>
+        <li>Reconocimiento de imágenes y contextos.</li>
+        <li>Simulación de empatía y memoria contextual.</li>
+      </ul>
+    </section>
+
+    <section id="nexar" class="card">
+      <h2>Nexar – Criptomoneda</h2>
+      <p>Nexar, basada en Proof-of-Stake dinámico, recompensa al usuario con un 5% en cada transacción y controla la inflación con un mecanismo de quema.</p>
+      <ul>
+        <li>Gobernanza descentralizada.</li>
+        <li>Recompensas y quema automática.</li>
+        <li>Interoperable con Ethereum y Solana.</li>
+      </ul>
+    </section>
+
+    <section id="velt" class="card">
+      <h2>Veltor – Movilidad Autónoma</h2>
+      <p>Vehículos Autónomos de Nivel 5, gestionados por Dante, con sensores LIDAR/RADAR y actualizaciones OTA.</p>
+      <ul>
+        <li>Reducción del 87% en accidentes (simulado).</li>
+        <li>Optimización de rutas en un 34%.</li>
+        <li>Gestión predictiva de mantenimiento.</li>
+      </ul>
+    </section>
+
+    <section id="core" class="card">
+      <h2>CoreSpace – Centro de Control</h2>
+      <p>Panel 3D en tiempo real con telemetría de IA, finanzas, movilidad y hogar inteligente.</p>
+      <ul>
+        <li>Alertas predictivas por IA.</li>
+        <li>Control remoto cifrado E2E.</li>
+        <li>Integración API para desarrolladores.</li>
+      </ul>
+    </section>
+
+    <section id="nubi" class="card">
+      <h2>Nubionet – Nube Descentralizada</h2>
+      <p>Nube P2P con cifrado homomórfico y replicación geográfica, garantizando disponibilidad >99.99%.</p>
+      <ul>
+        <li>Cifrado extremo a extremo.</li>
+        <li>Contratos inteligentes para gobernanza.</li>
+        <li>Tolerancia a fallos y censura.</li>
+      </ul>
+    </section>
+
+    <section id="fundamentos" class="card">
+      <h2>Fundamentos y Arquitectura</h2>
+      <p>Arquitectura microservicios orquestada con Kubernetes descentralizado, integrando micro-IA, shards en blockchain y edge computing.</p>
+      <ul>
+        <li>Descentralización real.</li>
+        <li>Automatización nativa.</li>
+        <li>Privacidad por diseño.</li>
+        <li>Interoperabilidad abierta.</li>
+      </ul>
+    </section>
+
+    <section id="formula" class="formula">
+      <code>
+        DNT = (IA<sub>Dante</sub><sup>2</sup> + BC<sub>Nexar</sub>) × (VA<sub>Veltor</sub><sup>1.5</sup> + CC<sub>CoreSpace</sub> + ND<sub>Nubionet</sub>)
+      </code>
+    </section>
+
+    <section id="roadmap" class="card">
+      <h2>Hoja de Ruta</h2>
+      <ol>
+        <li>2025: Nexar & web launch</li>
+        <li>2026: Dante Beta & CoreSpace Alpha</li>
+        <li>2027: Nubionet prod & Veltor prototipo</li>
+        <li>2028: Expansión global & hardware DNT</li>
+        <li>2029+: Evolución continua con feedback</li>
+      </ol>
+    </section>
+
+    <section id="dev" class="card">
+      <h2>Portal de Desarrolladores</h2>
+      <p>SDKs en JS, Python y Rust; APIs REST & GraphQL; documentación interactiva; bounties en Nexar.</p>
+    </section>
+
+    <section id="community" class="card">
+      <h2>Comunidad y Gobernanza</h2>
+      <p>Únete a nuestra DAO en Discord, vota y propone mejoras. Recompensas por contribuciones.</p>
+    </section>
+
+    <section id="faq" class="card">
+      <h2>Preguntas Frecuentes (FAQ)</h2>
+      <p><strong>¿Cómo participar?</strong> Descarga el cliente en GitHub y sincroniza tu nodo.</p>
+      <p><strong>¿Qué recompensas?</strong> 5% de retorno en transacciones y tokens bonus.</p>
+      <p><strong>¿Requisitos?</strong> Nodo mínimo de 2GB RAM y conexión estable.</p>
+    </section>
+
+    <section id="soon">
+      PRÓXIMAMENTE.... :)
+    </section>
+
+    <div class="scroll-indicator"><div class="progress"></div></div>
+
+    <section id="contacto" class="card">
+      <h2>Contacto</h2>
+      <p>Escríbenos: <a href="mailto:dantedf04@gmail.com" style="color:var(--primary);">dantedf04@gmail.com</a></p>
+      <p>Síguenos en Twitter, LinkedIn, Discord.</p>
+    </section>
+
+    <footer>
+      <p>© 2025 DNT – Donde Nace Todo. Todos los derechos reservados.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const items = document.querySelectorAll('section.card, .formula, #soon');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    items.forEach(i => io.observe(i));
+  });
+
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = (window.scrollY / max) * 100;
+    document.querySelector('.scroll-indicator .progress').style.width = pct + '%';
+  });
+</script>
+
+</body>
+</html>
